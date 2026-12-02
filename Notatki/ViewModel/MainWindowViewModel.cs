@@ -1,10 +1,6 @@
 ﻿using Notatki.Command;
 using Notatki.Model;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO.Packaging;
-using System.Text;
 using System.Windows.Input;
 
 namespace Notatki.ViewModel
@@ -14,7 +10,7 @@ namespace Notatki.ViewModel
         private string _newNoteTitle = string.Empty;
         private string _newNoteContent = string.Empty;
 
-        public ObservableCollection<Note> Notes { get; } = []; 
+        public ObservableCollection<Note> Notes { get; } = [];
 
         public string NewNoteTitle
         {
@@ -42,25 +38,28 @@ namespace Notatki.ViewModel
             set
             {
 
-                 _newNoteContent = value;
-                 OnPropertyChanged();
+                _newNoteContent = value;
+                OnPropertyChanged();
 
-                }
+            }
         }
 
-        public ICommand AddNoteCommand { get;  }
+        public ICommand AddNoteCommand { get; }
+        public ICommand DeleteNoteCommand { get; }
 
         public MainWindowViewModel()
         {
             AddNoteCommand = new RelayCommand(AddNote, CanAddNote);
+            DeleteNoteCommand = new RelayCommand(DeleteNote);
         }
 
-        private bool CanAddNote(object? _)
+
+        private bool CanAddNote(object? obj)
         {
             return !string.IsNullOrWhiteSpace(NewNoteTitle) && !string.IsNullOrWhiteSpace(NewNoteContent);
         }
 
-        private void AddNote(object? obj)
+        private void AddNote(object parameter)
         {
             Notes.Add(new Note()
             {
@@ -70,6 +69,14 @@ namespace Notatki.ViewModel
 
             NewNoteTitle = string.Empty;
             NewNoteContent = string.Empty;
+        }
+
+        private void DeleteNote(object obj)
+        {
+           if(obj is Note note)
+            {
+                Notes.Remove(note);
+            }
         }
     }
 }
