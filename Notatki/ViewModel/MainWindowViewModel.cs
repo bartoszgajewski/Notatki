@@ -59,7 +59,7 @@ namespace Notatki.ViewModel
             return !string.IsNullOrWhiteSpace(NewNoteTitle) && !string.IsNullOrWhiteSpace(NewNoteContent);
         }
 
-        private void AddNote(object parameter)
+        private void AddNote(object obj)
         {
             Notes.Add(new Note()
             {
