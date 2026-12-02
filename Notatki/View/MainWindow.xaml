@@ -23,9 +23,9 @@
 
         <StackPanel Grid.Column="0" Margin="0,0,10,0">
             <Label Content="Tytuł notatki: " FontWeight="Bold" Margin="0,0,0,5"></Label>
-            <TextBox Text="" Margin="0, 0, 0, 15" Padding="3"></TextBox>
+            <TextBox Text="{Binding NewNoteTitle, UpdateSourceTrigger=PropertyChanged}" Margin="0, 0, 0, 15" Padding="3"></TextBox>
             <Label Content="Treść notatki: " FontWeight="Bold" Margin="0,0,0,5"></Label>
-            <TextBox Text="" Height="150" Margin="0, 0, 0, 15" Padding="3" TextWrapping="Wrap"
+            <TextBox Text="{Binding NewNoteContent, UpdateSourceTrigger=PropertyChanged}" Height="150" Margin="0, 0, 0, 15" Padding="3" TextWrapping="Wrap"
                      AcceptsReturn="True" VerticalScrollBarVisibility="Auto"></TextBox>
             <Button Content="Dodaj notatkę" Height="35" Background="#2196F3" Foreground="White"
                     FontWeight="Bold" Command="{Binding AddNoteCommand}"></Button>
@@ -42,7 +42,7 @@
             
             <Label Grid.Row="0" Content="Moje Notatki" FontSize="10"
                    FontWeight="Bold" Margin="0,0,0,10"></Label>
-            <ListBox Grid.Row="1" HorizontalContentAlignment="Stretch">
+            <ListBox Grid.Row="1" HorizontalContentAlignment="Stretch" ItemsSource="{Binding Notes}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid>
@@ -51,9 +51,23 @@
                                 <RowDefinition Height="auto"></RowDefinition>
                                 <RowDefinition Height="auto"></RowDefinition>
                             </Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="" FontWeight="Bold" FontSize="14" Foreground="#333333"></TextBlock>
-                            <TextBlock Grid.Row="1" Text="" TextWrapping="Wrap" Margin="0, 4" Foreground="#666666"></TextBlock>
-                            <TextBlock Grid.Row="2" Text="" FontSize="10" Foreground="#999999" HorizontalAlignment="Right"></TextBlock>
+                            <TextBlock Grid.Row="0" Text="{Binding Title}" FontWeight="Bold" FontSize="14" Foreground="#333333"></TextBlock>
+                            <TextBlock Grid.Row="1" Text="{Binding Content}" TextWrapping="Wrap" Margin="0, 4" Foreground="#666666"></TextBlock>
+                            <TextBlock Grid.Row="2" Text="{Binding CreatedAt, ConverterCulture=pl-PL}" FontSize="10" Foreground="#999999" HorizontalAlignment="Right"></TextBlock>
+
+                            <Button Grid.RowSpan="3" Content="&#xE74D;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="18" Padding="4"
+                                    Width="36" Height="36" Background="#F3EEEE" BorderBrush="#b8cccc" BorderThickness="2" ToolTip="Usuń Notatkę">
+                                
+                                <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="19"></Setter>
+                                </Style>
+                                </Button.Resources>
+                                
+                                
+                            </Button>
+                            
+                            
                         </Grid>
                     </DataTemplate>
                 </ListBox.ItemTemplate>

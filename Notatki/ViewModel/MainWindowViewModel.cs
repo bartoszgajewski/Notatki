@@ -3,6 +3,7 @@ using Notatki.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO.Packaging;
 using System.Text;
 using System.Windows.Input;
 
@@ -23,8 +24,12 @@ namespace Notatki.ViewModel
             }
             set
             {
-                _newNoteTitle = value;
-                OnPropertyChanged();
+                if (_newNoteTitle != value)
+                {
+
+                    _newNoteTitle = value;
+                    OnPropertyChanged();
+                }
             }
         }
 
@@ -36,16 +41,23 @@ namespace Notatki.ViewModel
             }
             set
             {
-                _newNoteContent = value;
-                OnPropertyChanged();
-            }
+
+                 _newNoteContent = value;
+                 OnPropertyChanged();
+
+                }
         }
 
         public ICommand AddNoteCommand { get;  }
 
         public MainWindowViewModel()
         {
-            AddNoteCommand = new RelayCommand(AddNote);
+            AddNoteCommand = new RelayCommand(AddNote, CanAddNote);
+        }
+
+        private bool CanAddNote(object? _)
+        {
+            return !string.IsNullOrWhiteSpace(NewNoteTitle) && !string.IsNullOrWhiteSpace(NewNoteContent);
         }
 
         private void AddNote(object? obj)
