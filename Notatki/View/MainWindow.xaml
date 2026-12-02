@@ -28,7 +28,7 @@
             <TextBox Text="" Height="150" Margin="0, 0, 0, 15" Padding="3" TextWrapping="Wrap"
                      AcceptsReturn="True" VerticalScrollBarVisibility="Auto"></TextBox>
             <Button Content="Dodaj notatkę" Height="35" Background="#2196F3" Foreground="White"
-                    FontWeight="Bold"></Button>
+                    FontWeight="Bold" Command="{Binding AddNoteCommand}"></Button>
         </StackPanel>
 
         <Border Grid.Column="1" Background="#cccccc" Margin="5,0" Width="1"></Border>
@@ -61,3 +61,4 @@
         </Grid>
     </Grid>
 </Window>
+    
